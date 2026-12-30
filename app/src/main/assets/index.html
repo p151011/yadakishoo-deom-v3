@@ -31,6 +31,92 @@ input,select{min-height:40px}input,select,textarea{scroll-margin-block:110px}inp
 /* Branded dialogs and notifications */
 #ydToast{position:fixed;z-index:1000;top:calc(14px + env(safe-area-inset-top));left:14px;right:14px;max-width:520px;margin:auto;padding:13px 15px;border:1px solid #554b88;border-radius:16px;background:linear-gradient(135deg,#282052,#171438);box-shadow:0 14px 40px #0008;display:flex;align-items:center;gap:11px;opacity:0;transform:translateY(-14px);pointer-events:none;transition:opacity .22s ease,transform .22s ease;color:#fff;font-size:13px;line-height:1.8}#ydToast.show{opacity:1;transform:translateY(0)}#ydToast .toastIcon{width:34px;height:34px;flex:0 0 34px;border-radius:11px;display:grid;place-items:center;background:#3c326d;font-size:18px}#ydToast.error{border-color:#a34b70}#ydToast.error .toastIcon{background:#622b4b}#ydToast.success{border-color:#287c78}#ydToast.success .toastIcon{background:#155c5b}#ydToast.info .toastIcon{background:#244e83}
 #ydDialog{position:fixed;inset:0;z-index:1100;display:none;align-items:center;justify-content:center;padding:22px;background:#080615b8;backdrop-filter:blur(7px)}#ydDialog.open{display:flex}#ydDialog .dialogBox{width:min(100%,420px);border:1px solid #514782;border-radius:22px;padding:20px;background:linear-gradient(150deg,#292052,#171436);box-shadow:0 24px 70px #0009;color:#f7f5ff;animation:dialogIn .2s ease both}#ydDialog .dialogIcon{width:48px;height:48px;border-radius:15px;display:grid;place-items:center;background:#393064;font-size:24px;margin-bottom:12px}#ydDialog .dialogTitle{font-size:17px;font-weight:bold;margin-bottom:8px}#ydDialog .dialogMessage{font-size:12px;line-height:2;color:#c9c4e6;white-space:pre-line;margin-bottom:14px}#ydDialog .dialogInput{margin:8px 0 14px;background:#100d2b;color:white;border:1px solid #62568f;border-radius:12px;padding:12px;width:100%;font:inherit;min-height:44px}#ydDialog .dialogActions{display:flex;gap:9px}#ydDialog .dialogActions button{margin:0;flex:1}#ydDialog .dialogCancel{background:#30295e;border:1px solid #514782}@keyframes dialogIn{from{opacity:0;transform:translateY(8px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}body.light #ydToast{background:linear-gradient(135deg,#fff,#f0effb);color:#24213b;border-color:#d6d1ed}body.light #ydDialog .dialogBox{background:linear-gradient(150deg,#fff,#f0f2fb);color:#20243a;border-color:#d5dbea}body.light #ydDialog .dialogMessage{color:#59627a}body.light #ydDialog .dialogInput{background:#f7f8fc;color:#20243a;border-color:#d5dbea}body.light #ydDialog .dialogCancel{background:#eef0f8;color:#38415b;border-color:#d7dced}
+
+/* Yadekisho modern-minimal visual system */
+:root{--bg:#11121b;--panel:#1b1d2a;--panel2:#252738;--purple:#6555dc;--blue:#4387ee;--cyan:#54d5ff;--txt:#f1f1fa;--muted:#a0a2b6;--line:#303246;--green:#159b72;--danger:#df5366;--surface:var(--panel);--surface2:var(--panel2);--shadow:0 12px 35px rgba(0,0,0,.2);--radius:20px}
+body.light{--bg:#f5f6fb;--panel:#fff;--panel2:#f0f1f8;--txt:#202238;--muted:#85879b;--line:#e9eaf2;--shadow:0 12px 35px rgba(36,35,80,.07);background:var(--bg)}
+html,body{min-height:100%;height:auto}
+body{background:var(--bg);color:var(--txt);font-family:'Vazirmatn',Tahoma,Arial,sans-serif;font-size:14px}
+.wrap{width:100%;max-width:1180px;min-height:100dvh;height:auto;margin:0 auto;padding:22px 24px calc(110px + env(safe-area-inset-bottom));display:flex;flex-direction:column;overflow:visible}
+.brand{padding:0 2px 18px;gap:12px}
+.brand h1{font-size:20px;font-weight:800;letter-spacing:-.3px}
+.brand p{font-size:11px;color:var(--muted);margin-top:3px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:20px;margin:0 0 16px;box-shadow:var(--shadow);animation:designRise .28s ease both}
+h2{font-size:17px;font-weight:800;margin:2px 0 9px;color:var(--txt)}
+h3{font-size:15px}
+.muted{color:var(--muted);font-size:12px;line-height:1.9}
+label{color:var(--txt);font-size:12px;font-weight:700;margin:12px 0 7px}
+input,select{background:var(--bg);color:var(--txt);border:1px solid var(--line);border-radius:12px;padding:12px 13px;min-height:46px;transition:border-color .2s,box-shadow .2s,background .2s}
+input:focus,select:focus{border-color:var(--purple);box-shadow:0 0 0 3px #6555dc20;outline:0}
+button{border-radius:13px;font-weight:800;min-height:42px;transition:transform .18s ease,filter .18s ease,box-shadow .18s ease}
+button:active,.tile:active{transform:scale(.98)}
+button:hover{filter:brightness(1.06);box-shadow:0 7px 18px #6555dc24}
+button.secondary{background:var(--panel2);border:1px solid var(--line);color:var(--txt)}
+button.green{background:linear-gradient(120deg,#159b72,#27b58d);color:white}
+button.danger{background:#5b263b;border-color:#873b56}
+body.light button.danger{background:#fff0f3;color:#a52e50;border-color:#f1c7d1}
+.row{gap:12px}
+.top{margin:4px 0 18px}
+.pill{background:var(--panel2);color:var(--txt);border:1px solid var(--line);border-radius:13px;padding:9px 13px}
+.tile{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:var(--shadow)}
+.item{padding:14px 0;border-bottom:1px solid var(--line);font-size:13px}
+.price{color:var(--blue);font-weight:800}
+.tag{border-radius:9px;background:#4387ee18;color:var(--blue);font-weight:700}
+.probability{background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:14px}
+.probability strong{color:var(--green)}
+.notice{background:#159b7214;border:1px solid #159b7230;color:var(--txt);border-radius:13px;padding:12px}
+.bottomnav{background:color-mix(in srgb,var(--panel) 92%,transparent);border-top:1px solid var(--line);backdrop-filter:blur(18px);padding:9px 16px calc(9px + env(safe-area-inset-bottom))}
+.navinner{max-width:720px;gap:6px}
+.navbtn{border-radius:13px;color:var(--muted);padding:8px 4px;font-size:10px}
+.navbtn.active{background:#6555dc18;border:1px solid #6555dc35;color:var(--purple)}
+.navbtn span{font-size:19px}
+#app{min-height:0;flex:1}
+#app>.top{margin:0 0 17px}
+#app>.page{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;padding:0 1px 24px;scroll-behavior:smooth}
+#app>.page>.card{padding:20px;margin:0 0 16px}
+#app h2{font-size:17px;margin:2px 0 9px}
+#app .item{padding:13px 0;font-size:13px}
+#app .empty{padding:24px 10px}
+#auth{width:min(100%,520px);margin:22px auto}
+#role{width:min(100%,720px);margin:0 auto}
+#role>.card{padding:24px}
+#role .tile{margin-top:14px}
+#supplierProfilePage{background:var(--bg);padding:calc(18px + env(safe-area-inset-top)) 16px calc(30px + env(safe-area-inset-bottom))!important}
+#supplierProfilePage>.card{max-width:760px;border-radius:22px;padding:22px!important}
+.foot{color:var(--muted);font-size:10px;padding-top:12px}
+.design-hero{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:20px;position:relative;overflow:hidden;min-height:158px;padding:24px 26px;margin:0 0 16px;border-radius:22px;color:#fff;background:linear-gradient(118deg,#5544ca 0%,#7568e8 58%,#4789e8 100%);box-shadow:0 14px 32px #5544ca30}
+.design-hero:after{content:"";position:absolute;width:220px;height:220px;border:1px solid #ffffff25;border-radius:50%;left:-55px;top:-105px;box-shadow:0 0 0 27px #ffffff0b,0 0 0 55px #ffffff08;pointer-events:none}
+.design-hero h2{font-size:21px;color:#fff;margin:6px 0 7px}
+.design-hero p{color:#e9e7ff;margin:0 0 15px;font-size:12px}
+.design-hero .hero-kicker{font-size:11px;font-weight:800;color:#e3e0ff}
+.design-hero button{background:#fff;color:#5949c9;padding:10px 16px;margin:0;width:auto}
+.hero-symbol{font-size:54px;margin-left:28px;opacity:.95;filter:drop-shadow(0 8px 12px #29205255)}
+#buyerHome:not(.hidden){display:grid;grid-template-columns:minmax(0,1.65fr) minmax(270px,.8fr);gap:0 18px;align-content:start}
+#buyerHome .design-hero{grid-column:1/-1}
+#buyerHome>.card:nth-of-type(2){grid-column:1;grid-row:2}
+#buyerHome>.card:nth-of-type(3){grid-column:2;grid-row:2}
+#sellerHome:not(.hidden){display:block}
+#sellerHome .design-hero{margin-bottom:16px}
+#buyerRecent .item,#sellerRequests .item,#stocks .item{padding:14px 0}
+#ydToast{backdrop-filter:blur(15px)}
+#ydDialog .dialogBox{border-radius:22px}
+@keyframes designRise{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:760px){
+ .wrap{padding:15px 14px calc(100px + env(safe-area-inset-bottom))}
+ .brand{padding-bottom:14px}
+ #buyerHome:not(.hidden){display:block}
+ #buyerHome>.card{margin-bottom:14px}
+ .design-hero{min-height:145px;padding:19px 18px;border-radius:19px}
+ .design-hero h2{font-size:19px}
+ .hero-symbol{font-size:42px;margin-left:2px}
+ #app>.page>.card{padding:17px}
+ .card{border-radius:18px}
+ .row{gap:9px}
+ .navinner{max-width:100%}
+}
+@media(max-width:390px){.hero-symbol{display:none}.design-hero{padding:18px}.wrap{padding-left:12px;padding-right:12px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+
 </style>
 </head>
 <body>
@@ -58,19 +144,21 @@ input,select{min-height:40px}input,select,textarea{scroll-margin-block:110px}inp
 <div class="top"><span class="pill">نقش فعلی: <b id="roleName"></b></span><button class="secondary" style="width:auto;margin:0;padding:8px 11px" onclick="backRole()">تغییر نقش</button></div>
 
 <section id="buyerHome" class="page">
+<div class="design-hero"><div><span class="hero-kicker">بازار هوشمند قطعات یدکی</span><h2>قطعه‌ات رو هوشمندانه پیدا کن</h2><p>درخواستت رو ثبت کن تا تأمین‌کننده‌های شهرت پیشنهاد بدن.</p><button type="button" onclick="$('part').focus()">ثبت درخواست جدید ←</button></div><div class="hero-symbol">⚙</div></section>
 <div class="card"><h2>ثبت درخواست قطعه</h2><p class="muted">قطعه را انتخاب کن؛ شهر از اطلاعات حساب کاربری‌ات ثبت می‌شود.</p>
 <label>نوع خودرو</label><select id="partGroup" onchange="fillProducts()"></select>
 <label>نام قطعه</label><input id="part" placeholder="مثلاً لنت چلو یا لنتجلو" autocomplete="off" oninput="updateAcceptance();updatePartHint('part','partHint')"><div id="partHint" class="muted" aria-live="polite"></div><div id="requestAvailability" class="notice">📦 موجودی این قطعه در شهر شما پس از انتخاب خودرو و قطعه نمایش داده می‌شود.</div>
 <div class="row"><div><label>تعداد</label><input id="qty" type="number" inputmode="numeric" min="1" value="1"></div><div><label>قیمت پیشنهادی (تومان)</label><input id="offer" type="number" inputmode="numeric" min="1" placeholder="مثلاً ۱۵۰۰۰۰۰" oninput="updateAcceptance()"></div></div>
 <div id="acceptanceBox" class="probability"><b>📊 احتمال پذیرش درخواست</b><div class="muted">ابتدا قطعه و قیمت پیشنهادی را وارد کن.</div></div>
-<button onclick="addRequest()">ثبت درخواست</button></div>
+<button onclick="addRequest()">ثبت درخواست قطعه ←</button></div>
 <div class="card"><h2>درخواست‌های اخیر من</h2><div id="buyerRecent"></div></div>
 </section>
 
 <section id="buyerHistory" class="page hidden"><div class="card"><h2>خریدهای قبلی</h2><p class="muted">سوابق درخواست‌ها و وضعیت آن‌ها در این بخش نگهداری می‌شود.</p><div id="buyerHistoryList"></div></div></section>
 
 <section id="sellerHome" class="page hidden">
-<div class="card"><h2>درخواست‌های خرید</h2><p class="muted">درخواست‌های نمایشی ثبت‌شده روی همین دستگاه.</p><div id="sellerRequests"></div></div>
+<div class="design-hero seller-hero"><div><span class="hero-kicker">ویژه تأمین‌کنندگان</span><h2>مشتری‌های نزدیکت منتظرند</h2><p>درخواست‌های مرتبط با موجودی‌ات رو ببین و پیشنهاد بده.</p><button type="button" onclick="goPage('sellerStock')">مدیریت موجودی‌ها ←</button></div><div class="hero-symbol">📦</div></div>
+<div class="card"><h2>درخواست‌های خرید</h2><p class="muted">درخواست‌های خریداران شهر شما</p><div id="sellerRequests"></div></div>
 </section>
 
 <section id="sellerStock" class="page hidden"><div class="card"><h2>موجودی‌های من</h2><label>نوع خودرو</label><select id="stockGroup" onchange="fillStockProducts()"></select><label>نام قطعه</label><input id="stockPart" placeholder="مثلاً فیلتر روغن یا فيلترروغن" autocomplete="off" oninput="updatePartHint('stockPart','stockPartHint')"><div id="stockPartHint" class="muted" aria-live="polite"></div>
