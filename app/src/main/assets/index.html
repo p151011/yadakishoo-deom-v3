@@ -117,6 +117,17 @@ body.light button.danger{background:#fff0f3;color:#a52e50;border-color:#f1c7d1}
 @media(max-width:390px){.hero-symbol{display:none}.design-hero{padding:18px}.wrap{padding-left:12px;padding-right:12px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 
+
+/* Navigation/page visibility hardening after modern UI integration */
+.wrap{height:100dvh;min-height:100dvh;overflow:hidden}
+#app{min-height:0;flex:1 1 auto;overflow:hidden}
+#app>.page:not(.hidden){display:block;min-height:0;overflow-y:auto;overflow-x:hidden}
+#buyerHome:not(.hidden){display:grid}
+#supplierProfilePage:not(.hidden){display:block}
+.bottomnav{z-index:50;display:flex;position:fixed;left:0;right:0;bottom:0}
+.navinner{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));width:100%;max-width:720px}
+.navbtn{display:flex;width:100%;min-width:0;white-space:normal;justify-content:center;align-items:center;line-height:1.35}
+@media(max-width:760px){.wrap{height:100dvh;min-height:100dvh;overflow:hidden}#app>.page:not(.hidden){padding-bottom:28px}}
 </style>
 </head>
 <body>
