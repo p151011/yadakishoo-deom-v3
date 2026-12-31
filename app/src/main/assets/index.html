@@ -156,7 +156,7 @@ h3{font-size:15px;font-weight:800;margin:0 0 7px}
 <div class="top"><span class="pill">نقش فعلی: <b id="roleName"></b></span><button class="secondary" style="width:auto;margin:0;padding:8px 11px" onclick="backRole()">تغییر نقش</button></div>
 
 <section id="buyerHome" class="page">
-<div class="design-hero"><div><span class="hero-kicker">بازار هوشمند قطعات یدکی</span><h2>قطعه‌ات رو هوشمندانه پیدا کن</h2><p>درخواستت رو ثبت کن تا تأمین‌کننده‌های شهرت پیشنهاد بدن.</p><button type="button" onclick="$('part').focus()">ثبت درخواست جدید ←</button></div><div class="hero-symbol">⚙</div></section>
+<div class="design-hero"><div><span class="hero-kicker">بازار هوشمند قطعات یدکی</span><h2>قطعه‌ات رو هوشمندانه پیدا کن</h2><p>درخواستت رو ثبت کن تا تأمین‌کننده‌های شهرت پیشنهاد بدن.</p><button type="button" onclick="$('part').focus()">ثبت درخواست جدید ←</button></div><div class="hero-symbol">⚙</div></div>
 <div class="card"><h2>ثبت درخواست قطعه</h2><p class="muted">قطعه را انتخاب کن؛ شهر از اطلاعات حساب کاربری‌ات ثبت می‌شود.</p>
 <label>نوع خودرو</label><select id="partGroup" onchange="fillProducts()"></select>
 <label>نام قطعه</label><input id="part" placeholder="مثلاً لنت چلو یا لنتجلو" autocomplete="off" oninput="updateAcceptance();updatePartHint('part','partHint')"><div id="partHint" class="muted" aria-live="polite"></div><div id="requestAvailability" class="notice">📦 موجودی این قطعه در شهر شما پس از انتخاب خودرو و قطعه نمایش داده می‌شود.</div>
