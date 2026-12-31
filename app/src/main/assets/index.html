@@ -129,6 +129,83 @@ h3{font-size:15px;font-weight:800;margin:0 0 7px}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 
+
+/* Yadekisho redesign — new visual system */
+:root{
+ --bg:#f4f6fc;--bg2:#eef1fa;--surface:#ffffff;--surface2:#f7f8fd;--line:#e7eaf3;
+ --text:#171c32;--muted:#7d849a;--primary:#6554e8;--primary2:#398ee8;
+ --cyan:#2589c8;--green:#159b79;--red:#d94c6c;--shadow:0 12px 34px rgba(31,42,82,.07);
+ --radius:24px;
+}
+html{background:var(--bg)}
+body{background:linear-gradient(180deg,#f8f9ff 0%,#f0f3fb 100%);color:var(--text);font-size:14px;overflow-x:hidden}
+body.light{background:linear-gradient(180deg,#f8f9ff 0%,#f0f3fb 100%)}
+.wrap{width:min(100%,760px);min-height:100dvh;margin:0 auto;padding:20px 20px calc(112px + env(safe-area-inset-bottom));display:flex;flex-direction:column}
+.brand{position:relative;align-items:center;padding:4px 4px 22px;margin-bottom:4px}
+.brand:before{content:"";width:46px;height:46px;flex:0 0 46px;border-radius:16px;background:linear-gradient(135deg,#6554e8,#398ee8);box-shadow:0 8px 18px #6554e833}
+.brand:after{content:"⚙";position:absolute;right:13px;top:5px;color:white;font-size:25px}
+.brand h1{font-size:24px;letter-spacing:-.7px;color:#1d2140}
+.brand p{font-size:11px;color:#8a90a5}
+#app>.top,.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 18px;padding:12px 15px;border:1px solid #e9ebf4;border-radius:17px;background:#ffffffd9;box-shadow:0 5px 18px #25345a08;backdrop-filter:blur(14px)}
+.pill{background:#f3f2ff;border:1px solid #e5e1ff;color:#6254c8;border-radius:12px;padding:8px 12px}
+.card{background:#fff;border:1px solid #e9ebf3;border-radius:23px;padding:23px;margin:0 0 17px;box-shadow:0 10px 30px rgba(35,45,83,.055);animation:rise .32s ease both}
+h2{font-size:19px;letter-spacing:-.25px;color:#202541;margin:2px 0 9px}
+h3{color:#252a46}
+.muted,.small{color:#858ba0}
+label{color:#626a82;font-size:12px;margin:16px 0 8px}
+input,select,textarea{background:#f4f6fc;border:1px solid #e9ecf5;border-radius:15px;color:#242944;min-height:52px;padding:13px 15px}
+input:focus,select:focus,textarea:focus{background:#fff;border-color:#8175ed;box-shadow:0 0 0 4px #7566e91c}
+button{border-radius:15px;min-height:48px;background:linear-gradient(110deg,#6554e8,#398ee8);box-shadow:0 7px 17px #6554e82a}
+button.secondary{background:#f3f5fb;color:#4e5670;border:1px solid #e6e9f2;box-shadow:none}
+button.green{background:linear-gradient(110deg,#159b79,#2dbb9a);box-shadow:0 7px 17px #159b7925}
+button.danger{background:#fff0f3;color:#c13f5e;border:1px solid #f4d7df}
+.design-hero{min-height:190px;padding:27px 26px;margin:0 0 18px;border-radius:26px;background:linear-gradient(120deg,#5747d4 0%,#695ce8 52%,#368fe3 100%);box-shadow:0 18px 38px #5142c72b}
+.design-hero h2{color:#fff;font-size:24px;line-height:1.55}
+.design-hero p{color:#f0efff;line-height:1.9}
+.design-hero .hero-kicker{color:#dcd9ff}
+.design-hero button{background:#fff;color:#5142c7;box-shadow:none}
+.hero-symbol{font-size:62px;opacity:.92}
+.tile{background:linear-gradient(145deg,#fafaff,#f0f3ff);border:1px solid #e6e9f6;border-radius:20px;padding:20px;box-shadow:none}
+.tile:hover{border-color:#bdb6fa;box-shadow:0 10px 25px #6554e814}
+.notice{background:#effaf7;border:1px solid #cceee4;color:#315e55;border-radius:17px;padding:15px}
+.probability{background:#f6f7fc;border:1px solid #e7eaf3;border-radius:17px}
+.probability strong{color:#159b79}
+.item{padding:16px 0;border-bottom:1px solid #edf0f6}
+.price{color:#2789c9}
+.profileline{padding:16px 0;border-bottom:1px solid #edf0f6}
+.theme-choice button.selected{outline:2px solid #6554e8}
+.bottomnav{position:fixed;z-index:60;left:0;right:0;bottom:0;display:flex;justify-content:center;padding:9px 14px calc(9px + env(safe-area-inset-bottom));background:#ffffffed;border-top:1px solid #e9ebf3;backdrop-filter:blur(20px);box-shadow:0 -8px 30px #25345a0a}
+.navinner{width:min(100%,720px);gap:5px}
+.navbtn{border-radius:16px;color:#9298aa;min-height:58px;font-size:10px}
+.navbtn span{font-size:20px}
+.navbtn.active{background:#f0efff;border:1px solid #e3dfff;color:#6254d9;box-shadow:0 5px 14px #6554e812}
+#auth{padding:26px}
+#auth h2{font-size:23px}
+#authBtn{width:100%;margin-top:20px}
+#role .card{padding:25px}
+#ydToast{background:#fff;color:#242944;border-color:#e8eaf2}
+#ydDialog .dialogBox{background:#fff;border-color:#e8eaf2}
+.foot{color:#9ba1b2}
+#app{display:flex;flex:0 0 auto;min-height:0;flex-direction:column}
+#app>.page{display:none;flex:0 0 auto;min-height:auto;width:100%;overflow:visible;padding:0 1px 25px;overscroll-behavior:auto}
+#app>.page:not(.hidden){display:block}
+#supplierProfilePage{overflow:visible!important}
+@media(max-width:760px){
+ .wrap{padding:14px 14px calc(105px + env(safe-area-inset-bottom))}
+ .brand{padding:3px 4px 17px}
+ .card{padding:19px;border-radius:21px}
+ .design-hero{min-height:170px;padding:22px 20px;border-radius:23px}
+ .design-hero h2{font-size:21px}
+ .hero-symbol{font-size:48px}
+ #app>.page>.card{padding:19px}
+ .navbtn{font-size:9px}
+}
+@media(max-width:390px){
+ .wrap{padding-left:11px;padding-right:11px}
+ .design-hero{padding:18px}
+ .hero-symbol{display:none}
+}
+
 </style>
 </head>
 <body>
